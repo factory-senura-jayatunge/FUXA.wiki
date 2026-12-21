@@ -1,10 +1,10 @@
 # By the numbers
 
-Data collected on 2026-12-18 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore) for the history behind the numbers and [Architecture](overview--architecture) for what the directories contain.
+Data collected on 2026-12-21 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore) for the history behind the numbers and [Architecture](overview--architecture) for what the directories contain.
 
 ## Size
 
-The line counts cover 1,450 tracked files. Excluded from the count: the committed build output in `client/dist/` and `server/dist/` (345 tracked files), 32 minified `*.min.*` files, the three lock files (`client/package-lock.json`, `server/package-lock.json`, `app/electron/package-lock.json`), anything under node_modules, and this wiki.
+The line counts cover 1,451 tracked files. Excluded from the count: the committed build output in `client/dist/` and `server/dist/` (345 tracked files), 32 minified `*.min.*` files, the three lock files (`client/package-lock.json`, `server/package-lock.json`, `app/electron/package-lock.json`), anything under node_modules, and this wiki.
 
 | Language | Files | Lines |
 |---|---|---|
@@ -16,7 +16,7 @@ The line counts cover 1,450 tracked files. Excluded from the count: the committe
 | CSS | 58 | 3,353 |
 | Markdown | 38 | 3,203 |
 | CommonJS tests (`.cjs`) | 26 | 3,119 |
-| YAML (`.yml`, `.yaml`) | 16 | 1,919 |
+| YAML (`.yml`, `.yaml`) | 17 | 2,042 |
 | Shell | 3 | 236 |
 
 The JavaScript total includes vendored libraries under `client/src/assets/lib/` (for example `client/src/assets/lib/svg/svg.js` at 5,572 lines). Most of the JSON lines are translation files in `client/src/assets/i18n/` and the demo data in `server/project.demo.fuxap` is counted separately (4 `.fuxap` files, 438 lines). Image and font assets (215 SVG, 45 GIF, 34 PNG, fonts) are tracked but not counted as code.
@@ -26,7 +26,7 @@ xychart-beta horizontal
     title "Lines by language (thousands)"
     x-axis ["JavaScript", "TypeScript", "JSON", "HTML", "SCSS", "CSS", "Markdown", "CJS tests", "YAML"]
     y-axis "Lines (k)" 0 --> 70
-    bar [67.1, 57.1, 28.6, 17.6, 13.4, 3.4, 3.2, 3.1, 1.9]
+    bar [67.1, 57.1, 28.6, 17.6, 13.4, 3.4, 3.2, 3.1, 2.0]
 ```
 
 ### Source, test and config files
@@ -35,7 +35,7 @@ xychart-beta horizontal
 |---|---|---|
 | Source | 853 | `.js`, `.ts`, `.html`, `.scss`, `.css`, `.cjs`, `.sh` outside the test directories |
 | Tests | 162 | everything under `server/test/` (134) and `client/test/` (28) |
-| Config | 55 | `.json`, `.yml`/`.yaml`, `.ini`, `.txt`, `.gitignore`, `.editorconfig`, `Dockerfile` |
+| Config | 56 | `.json`, `.yml`/`.yaml`, `.ini`, `.txt`, `.gitignore`, `.editorconfig`, `Dockerfile` |
 | Docs | 35 | Markdown outside the test directories |
 | Assets and other | 345 | images, fonts, SVG shapes, `.fuxap` projects |
 
@@ -43,7 +43,7 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 
 ## Activity
 
-3,137 commits since the initial commit on 2019-03-09. The repository has no tags.
+3,139 commits since the initial commit on 2019-03-09. The repository has no tags.
 
 | Year | Commits |
 |---|---|
@@ -54,21 +54,21 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 | 2023 | 374 |
 | 2024 | 741 |
 | 2025 | 522 |
-| 2026 (to 2026-12-18) | 484 |
+| 2026 (to 2026-12-21) | 486 |
 
 ```mermaid
 xychart-beta
     title "Commits per month, last 12 months"
     x-axis ["2026-01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12*"]
     y-axis "Commits" 0 --> 120
-    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 27]
+    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 29]
 ```
 
-December 2026 (`12*`) is partial, up to 2026-12-18. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
+December 2026 (`12*`) is partial, up to 2026-12-21. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
 
 ### Churn hotspots, last 90 days
 
-237 commits in the last 90 days. A file counts once per commit that touched it.
+239 commits in the last 90 days. A file counts once per commit that touched it.
 
 | Directory | File changes |
 |---|---|
@@ -99,7 +99,7 @@ The build output in `client/dist/` was touched by 23 commits (150 file changes) 
 
 ### Bot-attributed commits
 
-72 of 3,137 commits (2.3%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]`; 41 `Co-authored-by` trailers name `dependabot[bot]` and 6 name `factory-droid[bot]`, mostly on commits already counted. No commits name `github-actions[bot]` or Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
+74 of 3,139 commits (2.4%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]`; 41 `Co-authored-by` trailers name `dependabot[bot]`, and 6 commits carry a `factory-droid[bot]` trailer, some of them on commits already counted. No commits name `github-actions[bot]` or Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
 
 ## Complexity
 

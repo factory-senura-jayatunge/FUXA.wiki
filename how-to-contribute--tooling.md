@@ -66,6 +66,22 @@ For a build check that leaves `client/dist` alone: `npx ng build --configuration
 | `.github/scripts/run-client-tests.sh` | Runs `node --test` over `client/test/*.test.cjs` minus the files in `.github/client-tests-known-failing.txt` |
 | `.github/client-tests-known-failing.txt` | Client test files that fail on `master` because of an open bug (currently none) |
 | `.github/ISSUE_TEMPLATE/plant_request.yml`, `.github/ISSUE_TEMPLATE/screen_migration.yml` | Issue forms (see [How to contribute](how-to-contribute)) |
+| `.github/workflows/droid-wiki-refresh.yml` | Refreshes this wiki on every push to `master` (see [Wiki refresh](#wiki-refresh)) |
+
+## Wiki refresh
+
+`.github/workflows/droid-wiki-refresh.yml` ("Droid Wiki Refresh", added 2026-12-21 in PR #7) keeps this wiki current. It runs on every push to `master`, one run at a time for the whole repository (`concurrency: droid-wiki-refresh`, `cancel-in-progress: false`), so pushes that land during a run queue only the newest commit.
+
+It has two jobs:
+
+| Job | Permissions | Does |
+|---|---|---|
+| `wiki-refresh` | `contents: read` | Checks out the full history (`fetch-depth: 0`), restores `droid-wiki/` from the rolling branch `factory/droid-wiki` if it exists, installs Factory Droid, runs `droid exec --auto high "/wiki"` with the `FACTORY_API_KEY` secret, and uploads `droid-wiki/` (without `video/` and `images/`, but with the hidden `.wiki-meta.json`) as an artifact |
+| `wiki-publish` | `contents: write`, `pull-requests: write` | Downloads the artifact and uses `peter-evans/create-pull-request` (pinned to v8.1.1 by commit SHA) to commit it to `factory/droid-wiki` and open or update one pull request titled `docs: refresh wiki` with the label `droid-wiki` |
+
+Restoring the previous pages and their `.wiki-meta.json` lets each run regenerate only the pages whose code changed since the recorded commit; on the first run, or when the rolling branch is missing, the whole wiki is generated. The publish step uses `FACTORY_WIKI_PR_TOKEN` when set and otherwise the built-in `GITHUB_TOKEN`; pull requests opened with the fallback token do not trigger other workflows, so `ci.yml` does not run on them. A failed push or pull request does not fail the run: the step is `continue-on-error` and a follow-up step turns the failure into a warning annotation.
+
+The agent job is read-only on purpose: it reads the whole repository and the restored pages from an unmerged branch, so it cannot push. The wiki pull request only touches `droid-wiki/`, which is not a protected path.
 
 ## Documentation site
 

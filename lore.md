@@ -52,7 +52,7 @@ FUXA has been developed in public since 2019-03-09 and has grown from an Angular
 
 ### 2026-12-18: this fork
 
-This fork added `AGENTS.md`, the CI workflow `.github/workflows/ci.yml` and the protected-paths check (`.github/protected-paths.txt`, `.github/scripts/check-protected-paths.sh`) on 2026-12-18 (PR #1), then pinned runners to ubuntu-24.04 (#5) and made checkout retry with a blobless fetch (#6) the same day. See [Development workflow](how-to-contribute--development-workflow).
+This fork added `AGENTS.md`, the CI workflow `.github/workflows/ci.yml` and the protected-paths check (`.github/protected-paths.txt`, `.github/scripts/check-protected-paths.sh`) on 2026-12-18 (PR #1), then pinned runners to ubuntu-24.04 (#5) and made checkout retry with a blobless fetch (#6) the same day. The same day, #8 added the notification store (`server/runtime/notificator/notifystorage.js`) to the protected paths and made the check default to `origin/master`. On 2026-12-21, #7 added `.github/workflows/droid-wiki-refresh.yml`, which regenerates this wiki on every push to `master` (see [Tooling](how-to-contribute--tooling#wiki-refresh)). See [Development workflow](how-to-contribute--development-workflow).
 
 ## Longest-standing features
 

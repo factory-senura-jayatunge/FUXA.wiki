@@ -22,7 +22,7 @@ Contributors are the top committers to each path since 2025-06-01, most active f
 | Reports UI | `client/src/app/reports/` | Umberto Nocelli | 10 months ago (2026-02-18) |
 | Device UI | `client/src/app/device/` | Umberto Nocelli, REVANTH MEDA, Rodrigo Vieira Batista, Maicon lima | 5 days ago (2026-12-13) |
 | Electron app | `app/electron/` | Matthew Reed, Umberto Nocelli | 101 days ago (2026-09-08) |
-| Docker and workflows | `Dockerfile`, `.github/workflows/` | Umberto Nocelli, Matthew Reed, factory-senura-jayatunge | today (2026-12-18) |
+| Docker and workflows | `Dockerfile`, `.github/workflows/` | Umberto Nocelli, Matthew Reed, factory-senura-jayatunge | 2026-12-21 |
 | User docs | `docs/` | Umberto Nocelli, Andrew Hathaway | 21 days ago (2026-11-27) |
 
 ## Notes
