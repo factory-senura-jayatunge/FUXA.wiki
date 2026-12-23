@@ -91,13 +91,14 @@ If it fails, move the change out of the protected path or stop and explain in th
 |---|---|---|
 | `build` | `ubuntu-24.04`, 20 min | Node 22 with npm cache; server `npm ci --no-audit --no-fund` and `npx tsc`; client `npm ci` and `npx ng build --configuration production --output-path "$RUNNER_TEMP/fuxa-client"` |
 | `unit-tests` | `ubuntu-24.04`, 20 min | server `npm ci` and `npm test`; client `npm ci`, `npx playwright install --with-deps chromium`, then `../.github/scripts/run-client-tests.sh` |
-| `protected-paths` | `ubuntu-24.04`, 10 min | Blobless full-history checkout (`fetch-depth: 0`, `filter: blob:none`), then `check-protected-paths.sh "$base" HEAD`. On a pull request, `$base` is `origin/<base branch>`; on a push, the previous commit (`github.event.before`) or `HEAD~1` |
+| `protected-paths` | `ubuntu-24.04`, 10 min | Blobless full-history checkout (`fetch-depth: 0`, `filter: blob:none`), then `check-protected-paths.sh "$base" HEAD`. On a pull request, `$base` is `origin/<base branch>`; on a push, the previous commit (`github.event.before`) or `HEAD~1`. If the check fails, the job passes with a warning when the change is approved (see below) |
 
 Details worth knowing:
 
 - Runners are pinned to `ubuntu-24.04` because Playwright 1.56 (from `client/package.json`) cannot install Chromium on newer Ubuntu images.
 - Each job retries `actions/checkout` twice, after 45 and 90 second pauses, because runner network drops have failed checkouts.
 - The protected-paths job reruns when a label is added or removed, so adding `protected-paths-approved` turns a failing check into a pass with a warning annotation.
+- A push to `master` carries no labels, so on a push the job asks the GitHub API which merged pull request introduced the commit (`gh api repos/<repo>/commits/<sha>/pulls`, with `GH_TOKEN` set to `github.token`) and accepts the change if that pull request has `protected-paths-approved`. This is why the workflow grants `pull-requests: read` next to `contents: read`. Without it, an approved pull request would pass but the push that merges it would fail (PR #13).
 
 ## 7. Merge
 

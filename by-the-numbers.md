@@ -1,6 +1,6 @@
 # By the numbers
 
-Data collected on 2026-12-21 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore) for the history behind the numbers and [Architecture](overview--architecture) for what the directories contain.
+Data collected on 2026-12-23 from branch master. These figures describe the size, activity and shape of the FUXA repository; they come from `git ls-files`, `wc -l` and `git log` and are meant as orientation, not as a quality score. See [Lore](lore) for the history behind the numbers and [Architecture](overview--architecture) for what the directories contain.
 
 ## Size
 
@@ -16,7 +16,7 @@ The line counts cover 1,451 tracked files. Excluded from the count: the committe
 | CSS | 58 | 3,353 |
 | Markdown | 38 | 3,203 |
 | CommonJS tests (`.cjs`) | 26 | 3,119 |
-| YAML (`.yml`, `.yaml`) | 17 | 2,062 |
+| YAML (`.yml`, `.yaml`) | 17 | 2,070 |
 | Shell | 3 | 236 |
 
 The JavaScript total includes vendored libraries under `client/src/assets/lib/` (for example `client/src/assets/lib/svg/svg.js` at 5,572 lines). Most of the JSON lines are translation files in `client/src/assets/i18n/` and the demo data in `server/project.demo.fuxap` is counted separately (4 `.fuxap` files, 438 lines). Image and font assets (215 SVG, 45 GIF, 34 PNG, fonts) are tracked but not counted as code.
@@ -26,7 +26,7 @@ xychart-beta horizontal
     title "Lines by language (thousands)"
     x-axis ["JavaScript", "TypeScript", "JSON", "HTML", "SCSS", "CSS", "Markdown", "CJS tests", "YAML"]
     y-axis "Lines (k)" 0 --> 70
-    bar [67.1, 57.1, 28.6, 17.6, 13.4, 3.4, 3.2, 3.1, 2.0]
+    bar [67.1, 57.1, 28.6, 17.6, 13.4, 3.4, 3.2, 3.1, 2.1]
 ```
 
 ### Source, test and config files
@@ -43,7 +43,7 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 
 ## Activity
 
-3,141 commits since the initial commit on 2019-03-09. The repository has no tags.
+3,142 commits since the initial commit on 2019-03-09. The repository has no tags.
 
 | Year | Commits |
 |---|---|
@@ -54,52 +54,52 @@ There are no Angular `*.spec.ts` files; client tests are `node --test` files in 
 | 2023 | 374 |
 | 2024 | 741 |
 | 2025 | 522 |
-| 2026 (to 2026-12-21) | 488 |
+| 2026 (to 2026-12-23) | 489 |
 
 ```mermaid
 xychart-beta
     title "Commits per month, last 12 months"
     x-axis ["2026-01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12*"]
     y-axis "Commits" 0 --> 120
-    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 30]
+    bar [29, 47, 44, 25, 40, 17, 26, 9, 22, 107, 91, 32]
 ```
 
-December 2026 (`12*`) is partial, up to 2026-12-21. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
+December 2026 (`12*`) is partial, up to 2026-12-23. October and November 2026 were the busiest months of the year, when recipes, SNMP, generic EtherNet/IP and the client test suite landed.
 
 ### Churn hotspots, last 90 days
 
-241 commits in the last 90 days. A file counts once per commit that touched it.
+240 commits in the last 90 days (build output in `client/dist/` and this wiki are left out of the tables). A file counts once per commit that touched it.
 
 | Directory | File changes |
 |---|---|
-| `client/src/app/gauges/` | 73 |
 | `client/src/app/device/` | 68 |
+| `client/src/app/gauges/` | 62 |
 | `server/runtime/devices/` | 60 |
 | `server/test/devices/` | 52 |
-| `client/test/` | 31 |
+| `client/test/` | 34 |
 | `server/test/authorization/` | 31 |
 | `server/integrations/node-red/` | 30 |
-| `client/src/app/editor/` | 26 |
-| `client/src/app/_models/` | 24 |
+| `client/src/app/editor/` | 23 |
+| `client/src/app/_models/` | 22 |
 | `server/test/storage/` | 20 |
 
 | File | Commits touching it |
 |---|---|
-| `client/package.json` | 40 |
-| `server/package.json` | 29 |
-| `client/src/assets/i18n/en.json` | 18 |
-| `server/runtime/index.js` | 10 |
+| `client/package.json` | 39 |
+| `server/package.json` | 28 |
+| `client/src/assets/i18n/en.json` | 17 |
 | `client/src/assets/i18n/pt.json` | 10 |
+| `server/runtime/index.js` | 9 |
 | `client/src/app/device/device-property/device-property.component.ts` | 9 |
 | `client/src/app/_models/device.ts` | 9 |
 | `server/runtime/devices/device.js` | 7 |
-| `server/api/recipes/index.js` | 7 |
+| `server/api/recipes/index.js` | 6 |
 
-The build output in `client/dist/` was touched by 23 commits (150 file changes) in this window because production builds are committed (see [Fun facts](fun-facts)).
+The build output in `client/dist/` was touched by 22 commits (123 file changes) in this window because production builds are committed (see [Fun facts](fun-facts)).
 
 ### Bot-attributed commits
 
-76 of 3,141 commits (2.4%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]`; 41 `Co-authored-by` trailers name `dependabot[bot]`, and 8 commits carry a `factory-droid[bot]` trailer, some of them on commits already counted. No commits name `github-actions[bot]` or Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
+77 of 3,142 commits (2.5%) are authored or co-authored by a bot account. 67 are authored by `dependabot[bot]`; 38 commits carry a `Co-authored-by: dependabot[bot]` trailer, and 9 commits carry a `factory-droid[bot]` trailer, some of them on commits already counted. No commits name `github-actions[bot]` or Copilot. This is a lower bound: commits made with a tool but without a bot author or trailer are not detectable from history.
 
 ## Complexity
 

@@ -30,7 +30,7 @@ Other labels used during triage (from `AGENTS.md`):
 - `bug` for defects.
 - `triaged` once an issue has been looked at and is ready for work.
 - `needs-info` when the requester has to make a decision before work can start.
-- `protected-paths-approved`, which only a maintainer may add, lets a pull request that touches a protected path pass CI.
+- `protected-paths-approved`, which only a maintainer may add, lets a pull request that touches a protected path pass CI. After merge, the push to `master` passes too, because CI looks up the label on the merged pull request.
 
 ### Today / Goal / Leave as is
 
